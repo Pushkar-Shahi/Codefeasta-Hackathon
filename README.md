@@ -1,8 +1,6 @@
 # ReconAI: Automated Bank Reconciliation & Anomaly Investigation Agent
 
-Accountants spend **8–15 hours a month** matching bank statements to the general ledger by hand, then
-digging through the leftovers to find out whether each one is a timing difference, a missing entry or
-fraud. ReconAI automates this work in layers, cheapest and most reliable first:
+Manual bank reconciliation requires matching statements to ledger entries and investigating discrepancies. ReconAI automates this work in layers, cheapest and most reliable first:
 
 1. **Deterministic rules first.** Exact, date-tolerant, group-sum and fuzzy-vendor matching clear the bulk
    of transactions, and the outcome is fully reproducible.
@@ -16,6 +14,10 @@ fraud. ReconAI automates this work in layers, cheapest and most reliable first:
 > violet ✦ AI badge.
 
 ---
+
+## Verification at a glance
+
+This is a portfolio prototype, not a certified accounting or fraud-detection system. Deterministic matching and the offline explanation path are the independently runnable demo. The live Gemini path is implemented but was not fully verified during development because the API key was blocked. See [Verification status](#verification-status) for previously reported checks and unrun tests.
 
 ## Architecture
 
@@ -342,6 +344,8 @@ TanStack Query/Table/Virtual · Zustand · Recharts · react-hook-form + zod · 
 
 ## Verification status
 
+The table records checks reported during the original development work, not a fresh CI run. Re-run the commands in [Testing](#testing) to verify the current commit.
+
 | Check | Result |
 | --- | --- |
 | Backend tests (`cd backend && .venv/bin/python -m pytest`) | 332 passed: API contract (shapes vs `types.ts`, 2-dp money, `{error, detail}` errors, LF-only SSE frames, role permissions), reports, fuzzy/scorePair parity with the TypeScript sources, risk, matching, parsers |
@@ -358,7 +362,6 @@ TanStack Query/Table/Virtual · Zustand · Recharts · react-hook-form + zod · 
 - **Stricter than the mock:** finalize also returns 409 while the unexplained difference is non-zero (for example after a rejected finding), so a finalized run is always ₹0.00.
 - **Column mappings:** the wizard keys `columnMapping` by a client-side file id rather than the upload id. The backend accepts either, matching a mapping to an upload by its column headers.
 
-- The Gemini key in this environment was blocked (`API_KEY_SERVICE_BLOCKED`), so the app was verified in offline fallback mode.
 - The API ledger connector is not implemented. The ledger can only be loaded from a CSV.
 - OCR requires the `tesseract` binary (included in the Docker image).
 - XLSX export isn't offered (CSV/PDF only).
